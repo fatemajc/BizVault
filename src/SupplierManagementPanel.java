@@ -294,7 +294,7 @@ public class SupplierManagementPanel extends JPanel {
         }
     }
 
-    private void showPurchaseDetails(SupplierPurchase p) {
+  private void showPurchaseDetails(SupplierPurchase p) {
         StringBuilder sb = new StringBuilder();
         sb.append("Supplier Name : ").append(p.supplierName).append("\n");
         sb.append("Phone Number  : ").append(p.phone).append("\n");
@@ -304,15 +304,37 @@ public class SupplierManagementPanel extends JPanel {
         sb.append("Buy Price     : ").append(p.buyPrice).append(" TK\n");
         sb.append("Total Cost    : ").append(p.getTotalCost()).append(" TK\n");
 
-        if (!p.memoPath.equals("No Memo")) {
+        // মেমো ইমেজ দেখানোর লজিক
+        if (p.memoPath != null && !p.memoPath.equals("No Memo") && !p.memoPath.trim().isEmpty()) {
             File imgFile = new File(p.memoPath);
+            
+            // যদি সরাসরি পাথ না পাওয়া যায়, তবে বর্তমান ডিরেক্টরি বা প্রজেক্ট পাথ চেক করা
+            if (!imgFile.exists()) {
+                imgFile = new File(System.getProperty("user.dir"), p.memoPath);
+            }
+
             if (imgFile.exists()) {
-                ImageIcon icon = new ImageIcon(p.memoPath);
-                Image img = icon.getImage().getScaledInstance(400, 500, Image.SCALE_SMOOTH);
-                JOptionPane.showMessageDialog(this, new JLabel(new ImageIcon(img)), "Buying Memo Preview", JOptionPane.PLAIN_MESSAGE);
-                return;
+                try {
+                    ImageIcon icon = new ImageIcon(imgFile.getAbsolutePath());
+                    Image img = icon.getImage().getScaledInstance(400, 500, Image.SCALE_SMOOTH);
+                    
+                    // প্যানেল বা ডায়ালগে ইমেজ দেখানোর ব্যবস্থা
+                    JOptionPane.showMessageDialog(
+                        this, 
+                        new JLabel(new ImageIcon(img)), 
+                        "Buying Memo Preview - " + p.supplierName, 
+                        JOptionPane.PLAIN_MESSAGE
+                    );
+                    return;
+                } catch (Exception e) {
+                    System.err.println("Error loading memo image: " + e.getMessage());
+                }
+            } else {
+                System.err.println("Memo file not found at path: " + imgFile.getAbsolutePath());
             }
         }
+
+        // ছবি না থাকলে শুধু টেক্সট ডিটেইলস দেখাবে
         JOptionPane.showMessageDialog(this, sb.toString(), "Supplier Details - " + p.supplierName, JOptionPane.INFORMATION_MESSAGE);
     }
 

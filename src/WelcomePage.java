@@ -64,7 +64,7 @@ public class WelcomePage extends JFrame {
         innerComp.setOpaque(false);
         innerComp.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
 
-        String[] companies = {"•  Juthi Enterprise", "•  Rahman Trading", "•  Global Corporation", "•  Enterprise Ltd."};
+       String[] companies = {"•  Juthi Enterprise", "•  Jase Enterprise ", "•  Sammam Enterprise", "•  Mahee Enterprise"};
         for (String comp : companies) {
             JLabel lbl = new JLabel(comp);
             lbl.setFont(new Font("SansSerif", Font.BOLD, 12));
@@ -91,7 +91,7 @@ public class WelcomePage extends JFrame {
         mainPanel.add(quoteLabel);
 
         // ------------------ 4️⃣ Center-Bottom: Enter Button (বড় সাইজ) ------------------
-        JButton enterBtn = new JButton("Enter Application ➔") {
+        JButton enterBtn = new JButton("Open Vault ➔") {
             @Override
             protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
